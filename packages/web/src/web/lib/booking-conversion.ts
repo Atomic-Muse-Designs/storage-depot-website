@@ -1,18 +1,8 @@
+import { sendConversion } from "./google-ads-conversion";
 import { UHAUL_URL } from "./site";
 
 const SEND_TO = "AW-18517739150/84vMCLeFp7cdEI6N-f1E";
 const NAVIGATION_TIMEOUT = 1000;
-type ConversionParams = {
-  send_to: string;
-  event_callback?: () => void;
-  event_timeout?: number;
-};
-type Gtag = (command: "event", name: "conversion", params: ConversionParams) => void;
-type TrackingWindow = Window & {
-  dataLayer?: unknown[];
-  gtag?: Gtag;
-};
-
 type Installation = { users: number; remove: () => void };
 let activeInstallation: Installation | undefined;
 
@@ -28,17 +18,6 @@ function subscribe(installation: Installation) {
       activeInstallation = undefined;
     }
   };
-}
-
-/** Use the already configured GTM Google Ads destination; never load another tag. */
-function sendConversion(params: ConversionParams) {
-  const tracking = window as TrackingWindow;
-  tracking.dataLayer ??= [];
-  tracking.gtag ??= function () {
-    // Google processes the standard gtag Arguments format from the shared layer.
-    tracking.dataLayer!.push(arguments);
-  };
-  tracking.gtag("event", "conversion", params);
 }
 
 /** One delegated listener also covers mobile, unit cards and dynamically shown CTAs. */
