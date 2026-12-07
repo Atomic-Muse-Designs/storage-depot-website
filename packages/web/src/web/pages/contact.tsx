@@ -152,7 +152,7 @@ export default function Contact() {
                 <span className="mt-2 block text-lg font-semibold">Office · {HOURS.office}</span>
                 <span className="block text-lg font-semibold text-muted-foreground">Office · {HOURS.officeWeekend}</span>
                 <span className="block text-lg font-semibold">
-                  Access · {HOURS.access}
+                  Access · <span className="text-primary">{HOURS.access}</span>
                 </span>
               </span>
             </div>
