@@ -8,10 +8,12 @@ import PrivacyPolicy from "./pages/privacy-policy";
 import { Provider } from "./components/provider";
 import { RentalPromotion } from "./components/rental-promotion";
 import { installBookingConversionTracking } from "./lib/booking-conversion";
+import { installPhoneConversionTracking } from "./lib/phone-conversion";
 import { AgentFeedback, RunableBadge } from "@runablehq/website-runtime";
 
 function App() {
   useEffect(installBookingConversionTracking, []);
+  useEffect(installPhoneConversionTracking, []);
   const [isPrivacyPolicy] = useRoute("/privacy-policy");
   return (
     <Provider>
