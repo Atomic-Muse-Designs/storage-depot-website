@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowUpRight, CheckCircle2, Clock, MapPin, Phone } from "lucide-react";
 import { Layout, PageHero, Reveal } from "../components/layout";
 import { Faq } from "../components/blocks";
 import { orpc } from "../lib/api";
+import { sendConversion } from "../lib/google-ads-conversion";
 import { CITY, HOURS, MAPS_EMBED, MAPS_URL, PHONE, PHONE_HREF, STREET, UHAUL_URL, UNITS } from "../lib/site";
 import { usePageMeta } from "../hooks/use-page-meta";
 
@@ -12,9 +13,27 @@ const label = "font-display text-xs font-semibold uppercase tracking-[0.18em] te
 
 function InquiryForm() {
   const [sent, setSent] = useState(false);
-  const m = useMutation(orpc.inquiries.create.mutationOptions({ onSuccess: () => setSent(true) }));
+  const submitting = useRef(false);
+  const m = useMutation(orpc.inquiries.create.mutationOptions({
+    onSuccess: (result) => {
+      if (result.ok !== true) {
+        submitting.current = false;
+        return;
+      }
+      setSent(true);
+      try {
+        sendConversion({ send_to: "AW-18517739150/FCbYCP63hscdEI6N-f1E", value: 1.0, currency: "USD" });
+      } catch {
+        // A tracking failure must not affect the inquiry confirmation.
+      }
+    },
+    onError: () => { submitting.current = false; },
+  }));
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Lock synchronously, before React can render the disabled submit button.
+    if (submitting.current) return;
+    submitting.current = true;
     const f = new FormData(e.currentTarget);
     const v = (k: string) => (f.get(k) as string)?.trim() || undefined;
     m.mutate({ name: v("name") ?? "", email: v("email") ?? "", phone: v("phone"), size: v("size"), timing: v("timing"), message: v("message") });
@@ -141,7 +160,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="bg-secondary py-6">
+      <section className="py-6 bg-secondary">
         <div className="shell">
           <iframe title="Map to Storage Depot" src={MAPS_EMBED} className="h-[420px] w-full border border-border bg-white" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
