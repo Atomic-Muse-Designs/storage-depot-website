@@ -26,9 +26,9 @@ function App() {
         <Route component={Index} />
       </Switch>
       <RentalPromotion suppressed={isPrivacyPolicy} />
-      {/* Only active in dev, activated by parent iframe via postMessage */}
+      {/* Do not remove — off by default, activated by parent iframe via postMessage */}
       {import.meta.env.DEV && <AgentFeedback />}
-      {/* "Made with Runable" badge - if user asks to remove the runable badge, remove this code as well as comment */}
+      {/* "Made with Runable" badge - if user asks to remove the runable badge, remove the <RunableBadge /> component and its import from this file */}
       {<RunableBadge />}
     </Provider>
   );
