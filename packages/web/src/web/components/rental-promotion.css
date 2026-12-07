@@ -62,16 +62,14 @@
 .holiday-close:hover { background: #fffdf7; }
 .holiday-brand {
   display: inline-flex;
-  border: 1px solid #8a6c41;
-  border-radius: 5px;
-  background: #191d19;
-  padding: 8px 14px;
-  box-shadow: 0 4px 12px #442b1b25;
+  padding: 9px 15px;
 }
+.holiday-brand .font-display { color: #000; }
 .holiday-promotion #holiday-title {
   margin: clamp(16px, 4vw, 29px) 0 clamp(13px, 2.7vw, 19px);
   padding-inline: .11em .18em;
   color: #173a28;
+  -webkit-text-stroke: .024em currentColor;
   font-family: "Holiday Script", "Brush Script MT", "Segoe Script", cursive;
   font-size: clamp(38px, 9vw, 75px);
   font-weight: 400;
