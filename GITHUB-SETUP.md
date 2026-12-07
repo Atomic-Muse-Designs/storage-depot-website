@@ -33,7 +33,7 @@ bun run db:push
 bun run dev
 ```
 
-The web dev server uses port 4200, specified by `.runable/ports.json`. Apply the database schema for the contact form to store inquiries.
+The web dev server uses port 4200, specified by `.runable/ports.json`. See [Cloudflare contact form setup](CONTACT-FORM.md) for the contact form runtime configuration.
 
 ## Production
 
@@ -44,13 +44,13 @@ bun run start
 
 Configure your hosting environment and database connection. Use a persistent database such as your own Turso instance for production. The full `bun run build` passed at export time.
 
-GitHub stores source code; uploading the repository does not automatically publish the website. The complete app includes a Hono backend and contact-form database, so GitHub Pages alone cannot run it.
+GitHub stores source code; uploading the repository does not automatically publish the website. The complete app includes a Hono backend, so GitHub Pages alone cannot run it. For the live Cloudflare Worker, follow the [contact form release guide](CONTACT-FORM.md).
 
 ## Exclusions and remaining setup
 
 - Actual `.env` files and credentials are excluded. Blank `.env.template` files are retained.
 - Dependencies, build output, caches, Git history, logs, and database contents are excluded.
 - `.runable` metadata is retained because the project uses it for fixed ports and template validation.
-- Contact-form submissions save to the configured database; email forwarding is not yet configured.
+- New contact-form submissions are sent through Resend; the historical inquiry database is not modified.
 - Mobile and desktop template packages are included; the completed design is the web app.
 - The live Runable publication is separate from this GitHub export.
