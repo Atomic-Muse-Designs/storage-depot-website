@@ -9,11 +9,13 @@ import { Provider } from "./components/provider";
 import { RentalPromotion } from "./components/rental-promotion";
 import { installBookingConversionTracking } from "./lib/booking-conversion";
 import { installPhoneConversionTracking } from "./lib/phone-conversion";
+import { configureWebsiteCallTracking } from "./lib/website-call-conversion";
 import { AgentFeedback, RunableBadge } from "@runablehq/website-runtime";
 
 function App() {
   useEffect(installBookingConversionTracking, []);
   useEffect(installPhoneConversionTracking, []);
+  useEffect(configureWebsiteCallTracking, []);
   const [isPrivacyPolicy] = useRoute("/privacy-policy");
   return (
     <Provider>
