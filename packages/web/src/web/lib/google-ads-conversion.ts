@@ -1,5 +1,7 @@
 type ConversionParams = {
   send_to: string;
+  value?: number;
+  currency?: string;
   event_callback?: () => void;
   event_timeout?: number;
 };
