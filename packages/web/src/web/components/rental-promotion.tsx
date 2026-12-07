@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { UHAUL_URL } from "../lib/site";
 
-export function RentalPromotion() {
+export function RentalPromotion({ suppressed = false }: { suppressed?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -15,7 +15,7 @@ export function RentalPromotion() {
   }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || suppressed) return;
     const dialog = dialogRef.current;
     if (!dialog) return;
     const previousFocus = document.activeElement as HTMLElement | null;
@@ -43,11 +43,13 @@ export function RentalPromotion() {
       document.body.style.overflow = previousOverflow;
       if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
-  }, [isOpen]);
+  }, [isOpen, suppressed]);
 
   function dismiss() {
     setIsOpen(false);
   }
+
+  if (suppressed) return null;
 
   return (
     <dialog
