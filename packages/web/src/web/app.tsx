@@ -14,7 +14,7 @@ import { AgentFeedback, RunableBadge } from "@runablehq/website-runtime";
 function App() {
   useEffect(installBookingConversionTracking, []);
   useEffect(installPhoneConversionTracking, []);
-  const [isPrivacyPolicy] = useRoute("/privacy-policy");
+  const [isHome] = useRoute("/");
   return (
     <Provider>
       <Switch>
@@ -25,7 +25,7 @@ function App() {
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route component={Index} />
       </Switch>
-      <RentalPromotion suppressed={isPrivacyPolicy} />
+      {isHome && <RentalPromotion />}
       {/* Do not remove — off by default, activated by parent iframe via postMessage */}
       {import.meta.env.DEV && <AgentFeedback />}
       {/* "Made with Runable" badge - if user asks to remove the runable badge, remove this code as well as comment */}
