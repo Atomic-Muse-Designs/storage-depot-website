@@ -254,6 +254,11 @@ function Footer() {
                 Reserve a unit online
               </a>
             </li>
+            <li>
+              <Link href="/privacy-policy" className="hover:text-white">
+                Privacy Policy
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
