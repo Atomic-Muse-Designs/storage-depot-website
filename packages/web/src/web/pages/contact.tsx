@@ -14,7 +14,9 @@ const label = "font-display text-xs font-semibold uppercase tracking-[0.18em] te
 function InquiryForm() {
   const [sent, setSent] = useState(false);
   const submitting = useRef(false);
+  const lastAttempt = useRef<{ payload: string; id: string } | null>(null);
   const m = useMutation(orpc.inquiries.create.mutationOptions({
+    retry: false,
     onSuccess: (result) => {
       if (result.ok !== true) {
         submitting.current = false;
@@ -36,11 +38,16 @@ function InquiryForm() {
     submitting.current = true;
     const f = new FormData(e.currentTarget);
     const v = (k: string) => (f.get(k) as string)?.trim() || undefined;
-    m.mutate({ name: v("name") ?? "", email: v("email") ?? "", phone: v("phone"), size: v("size"), timing: v("timing"), message: v("message") });
+    const inquiry = { name: v("name") ?? "", email: v("email") ?? "", phone: v("phone"), size: v("size"), timing: v("timing"), message: v("message") };
+    const payload = JSON.stringify(inquiry);
+    if (lastAttempt.current?.payload !== payload) {
+      lastAttempt.current = { payload, id: crypto.randomUUID() };
+    }
+    m.mutate({ ...inquiry, submissionId: lastAttempt.current.id });
   };
   if (sent)
     return (
-      <div className="flex h-full flex-col items-start justify-center border border-border bg-white p-10">
+      <div role="status" className="flex h-full flex-col items-start justify-center border border-border bg-white p-10">
         <CheckCircle2 className="size-10 text-primary" />
         <h2 className="mt-5 text-3xl font-bold">Message sent</h2>
         <p className="mt-3 text-muted-foreground">
@@ -89,7 +96,7 @@ function InquiryForm() {
           <textarea name="message" aria-label="What are you storing" rows={4} className={field} />
         </label>
       </div>
-      {m.isError && <p className="mt-4 text-sm text-destructive">Something went wrong sending that. Please call {PHONE}.</p>}
+      {m.isError && <p role="alert" className="mt-4 text-sm text-destructive">Something went wrong sending that. Please call {PHONE}.</p>}
       <button disabled={m.isPending} className="btn-amber mt-7 w-full disabled:opacity-60">
         {m.isPending ? "Sending…" : "Send message"}
       </button>
@@ -145,7 +152,7 @@ export default function Contact() {
                 <span className="mt-2 block text-lg font-semibold">Office · {HOURS.office}</span>
                 <span className="block text-lg font-semibold text-muted-foreground">Office · {HOURS.officeWeekend}</span>
                 <span className="block text-lg font-semibold">
-                  Access · <span className="text-primary">{HOURS.access}</span>
+                  Access · {HOURS.access}
                 </span>
               </span>
             </div>
