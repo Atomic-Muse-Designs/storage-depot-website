@@ -62,9 +62,12 @@
 .holiday-close:hover { background: #fffdf7; }
 .holiday-brand {
   display: inline-flex;
-  padding: 9px 15px;
+  padding: 4px 15px;
 }
 .holiday-brand .font-display { color: #000; }
+.holiday-brand .font-display:first-child { font-size: clamp(1.65rem, 6vw, 2rem); }
+.holiday-brand .font-display:last-child { font-size: clamp(.72rem, 2.5vw, .88rem); }
+.holiday-brand .corrugate-amber { width: 10px; height: clamp(32px, 8.5vw, 40px); }
 .holiday-promotion #holiday-title {
   margin: clamp(16px, 4vw, 29px) 0 clamp(13px, 2.7vw, 19px);
   padding-inline: .11em .18em;
@@ -144,7 +147,6 @@
 }
 @media (max-width: 480px) {
   .holiday-card { min-height: 433px; padding-inline: 9%; }
-  .holiday-brand { transform: scale(.87); }
   .holiday-close { top: 9px; right: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
